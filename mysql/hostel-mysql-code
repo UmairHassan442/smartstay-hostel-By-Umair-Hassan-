@@ -1,0 +1,106 @@
+CREATE DATABASE HostelNova;
+USE HostelNova;
+
+-- =========================
+-- STUDENT TABLE
+-- =========================
+CREATE TABLE Student (
+    StudentID INT PRIMARY KEY AUTO_INCREMENT,
+    FullName VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL,
+    Phone VARCHAR(15),
+    Gender VARCHAR(10),
+    Password VARCHAR(255) NOT NULL,
+    RegistrationDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =========================
+-- HOSTEL TABLE
+-- =========================
+CREATE TABLE Hostel (
+    HostelID INT PRIMARY KEY AUTO_INCREMENT,
+    HostelName VARCHAR(100) NOT NULL,
+    Address VARCHAR(255),
+    ContactNumber VARCHAR(15),
+    TotalRooms INT
+);
+
+-- =========================
+-- ROOM TABLE
+-- =========================
+CREATE TABLE Room (
+    RoomID INT PRIMARY KEY AUTO_INCREMENT,
+    HostelID INT,
+    RoomNumber VARCHAR(20) NOT NULL,
+    RoomType VARCHAR(50),
+    Capacity INT,
+    Price DECIMAL(10,2),
+    AvailabilityStatus VARCHAR(20) DEFAULT 'Available',
+
+    FOREIGN KEY (HostelID)
+    REFERENCES Hostel(HostelID)
+    ON DELETE CASCADE
+);
+
+-- =========================
+-- STAFF TABLE
+-- =========================
+CREATE TABLE Staff (
+    StaffID INT PRIMARY KEY AUTO_INCREMENT,
+    FullName VARCHAR(100) NOT NULL,
+    Position VARCHAR(50),
+    Email VARCHAR(100) UNIQUE,
+    Phone VARCHAR(15),
+    Salary DECIMAL(10,2)
+);
+
+-- =========================
+-- RESERVATION TABLE
+-- =========================
+CREATE TABLE Reservation (
+    ReservationID INT PRIMARY KEY AUTO_INCREMENT,
+    StudentID INT,
+    RoomID INT,
+    CheckInDate DATE,
+    CheckOutDate DATE,
+    ReservationStatus VARCHAR(20) DEFAULT 'Pending',
+
+    FOREIGN KEY (StudentID)
+    REFERENCES Student(StudentID)
+    ON DELETE CASCADE,
+
+    FOREIGN KEY (RoomID)
+    REFERENCES Room(RoomID)
+    ON DELETE CASCADE
+);
+
+-- =========================
+-- PAYMENT TABLE
+-- =========================
+CREATE TABLE Payment (
+    PaymentID INT PRIMARY KEY AUTO_INCREMENT,
+    ReservationID INT,
+    Amount DECIMAL(10,2),
+    PaymentDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PaymentMethod VARCHAR(50),
+    PaymentStatus VARCHAR(20) DEFAULT 'Pending',
+
+    FOREIGN KEY (ReservationID)
+    REFERENCES Reservation(ReservationID)
+    ON DELETE CASCADE
+);
+
+-- =========================
+-- FEEDBACK TABLE
+-- =========================
+CREATE TABLE Feedback (
+    FeedbackID INT PRIMARY KEY AUTO_INCREMENT,
+    StudentID INT,
+    Message TEXT,
+    Rating INT,
+    FeedbackDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (StudentID)
+    REFERENCES Student(StudentID)
+    ON DELETE CASCADE
+);
